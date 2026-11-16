@@ -194,8 +194,9 @@ form{background:var(--card);border:1px solid var(--border);border-radius:16px;pa
 @media (max-width:560px){.f-row{grid-template-columns:1fr}}
 label{display:block;font-size:.85rem;font-weight:600;margin:0 0 6px;color:var(--text-2)}
 .field{margin-bottom:14px}
-input,select{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)}
-input:focus,select:focus{border-color:var(--accent);outline:none}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none}
 .choice{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 @media (max-width:560px){.choice{grid-template-columns:1fr}}
 .choice label{margin:0;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;cursor:pointer;font-weight:500;font-size:.88rem;display:flex;gap:8px;align-items:center;background:var(--bg);color:var(--text)}
@@ -397,6 +398,10 @@ footer.site nav{display:flex;gap:18px;flex-wrap:wrap}
           <label><input type="radio" name="model" value="unsure"> Not sure yet</label>
         </div>
       </div>
+      <div class="field">
+        <label for="problem">What are you hoping to solve?</label>
+        <textarea id="problem" name="problem" rows="4" placeholder="Tell us about the problem you want us to fix, what's slowing your team down, or anything else we should know before the call."></textarea>
+      </div>
       <button class="btn btn-primary" type="submit">Book discovery call</button>
       <p class="form-note">No spam. We'll reach out to schedule a time that works for you.</p>
     </form>
@@ -459,13 +464,13 @@ render('full');
 function handleSubmit(e){
   e.preventDefault();
   var f=e.target,btn=f.querySelector('button[type=submit]'),note=f.querySelector('.form-note');
-  var data={name:f.name.value.trim(),company:f.company.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),volume:f.volume.value,model:(f.querySelector('input[name=model]:checked')||{}).value,source:'landing_page'};
+  var data={name:f.name.value.trim(),company:f.company.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),volume:f.volume.value,model:(f.querySelector('input[name=model]:checked')||{}).value,problem:f.problem.value.trim(),source:'landing_page'};
   btn.textContent='Sending…';btn.disabled=true;
   fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
   .then(function(r){if(!r.ok)throw new Error(r.status);})
   .then(function(){btn.textContent='Request received';note.textContent='Thanks. We’ll reach out shortly to schedule your discovery call.';})
   .catch(function(){
-    var body='Name: '+data.name+'%0ACompany: '+data.company+'%0AEmail: '+data.email+'%0APhone: '+data.phone+'%0AMonthly leads/calls: '+data.volume+'%0AModel: '+data.model;
+    var body='Name: '+data.name+'%0ACompany: '+data.company+'%0AEmail: '+data.email+'%0APhone: '+data.phone+'%0AMonthly leads/calls: '+data.volume+'%0AModel: '+data.model+'%0A%0AWhat they want to solve:%0A'+encodeURIComponent(data.problem);
     window.location.href='mailto:contact@mediaminded.ai?subject=Discovery%20Call%20Request&body='+body;
     btn.textContent='Book discovery call';btn.disabled=false;
   });
