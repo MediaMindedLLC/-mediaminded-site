@@ -374,7 +374,9 @@ footer.site nav{display:flex;gap:18px;flex-wrap:wrap}
   <div class="wrap">
     <h2>Book a 15-minute discovery call</h2>
     <p class="lead">We'll tell you which model fits and what the first week looks like.</p>
-    <form action="#" method="post" onsubmit="return handleSubmit(event)">
+    <form action="https://formspree.io/f/mvzqoawa" method="post" onsubmit="return handleSubmit(event)">
+      <input type="hidden" name="_subject" value="Discovery Call Request from mediaminded.ai">
+      <input type="hidden" name="source" value="landing_page">
       <div class="f-row">
         <div class="field"><label for="name">Name</label><input id="name" name="name" required autocomplete="name"></div>
         <div class="field"><label for="company">Company</label><input id="company" name="company" required autocomplete="organization"></div>
@@ -459,7 +461,7 @@ function handleSubmit(e){
   var f=e.target,btn=f.querySelector('button[type=submit]'),note=f.querySelector('.form-note');
   var data={name:f.name.value.trim(),company:f.company.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),volume:f.volume.value,model:(f.querySelector('input[name=model]:checked')||{}).value,source:'landing_page'};
   btn.textContent='Sending…';btn.disabled=true;
-  fetch('/api/b2b/discovery-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+  fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
   .then(function(r){if(!r.ok)throw new Error(r.status);})
   .then(function(){btn.textContent='Request received';note.textContent='Thanks. We’ll reach out shortly to schedule your discovery call.';})
   .catch(function(){
