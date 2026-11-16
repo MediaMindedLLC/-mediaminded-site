@@ -709,7 +709,7 @@
         document.getElementById('ctaEmail').value = '';
       }).catch(() => {
         // Fallback to mailto
-        window.location.href = `mailto:partners@mediaminded.ai?subject=Discovery%20Call%20Request&body=Email:%20${email}`;
+        window.location.href = `mailto:contact@mediaminded.ai?subject=Discovery%20Call%20Request&body=Email:%20${email}`;
         btn.textContent = 'Book Discovery Call';
         btn.disabled = false;
       });

@@ -464,7 +464,7 @@ function handleSubmit(e){
   .then(function(){btn.textContent='Request received';note.textContent='Thanks. We’ll reach out shortly to schedule your discovery call.';})
   .catch(function(){
     var body='Name: '+data.name+'%0ACompany: '+data.company+'%0AEmail: '+data.email+'%0APhone: '+data.phone+'%0AMonthly leads/calls: '+data.volume+'%0AModel: '+data.model;
-    window.location.href='mailto:partners@mediaminded.ai?subject=Discovery%20Call%20Request&body='+body;
+    window.location.href='mailto:contact@mediaminded.ai?subject=Discovery%20Call%20Request&body='+body;
     btn.textContent='Book discovery call';btn.disabled=false;
   });
   return false;
